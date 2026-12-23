@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# WorkBuddy local artifacts (not part of the project source)
+.workbuddy/
+.wbapp_*.genie
+*.miora
+
+# legacy seed demo data & generated SQL
+seed.js
+scripts/gen_seed_sql.mjs
+scripts/seed_*.sql
+scripts/seed_*.b64
+
+# local QA / automation scripts (depend on local browser & absolute paths)
+scripts/cdp.mjs
+scripts/dbg.mjs
+scripts/final_check.mjs
+scripts/test_*.mjs
+scripts/check_*.mjs
+scripts/shot_*.mjs
