@@ -29,7 +29,8 @@
 
 ## 技术架构
 
-- **前端**：单文件静态页面 `index.html`（原生 JavaScript + CSS，零框架、零运行时依赖、无打包步骤），Hash 路由 SPA，移动端底部导航 + 响应式布局。
+- **前端**：单文件静态页面 `index.html`（原生 JavaScript + CSS，零框架、无打包步骤），Hash 路由 SPA，移动端底部导航 + 响应式布局。
+- **云 SDK 本地内联**：`@tencent-ai/workbuddy-cloud-sdk`（MIT）已放进 `src/vendor/` 并由构建脚本内联进页面，不依赖外部 CDN——避免部分网络下 jsdelivr 无法访问时被误判为“云端掉线”。
 - **数据层**：[WorkBuddy 云服务](https://www.workbuddy.cn) 的托管 PostgreSQL（PostgREST 风格 SDK，行级安全 RLS 控制匿名读写）。无登录体系，匿名投稿与投票。
 - **构建**：`src/` 下源码由一个 30 行的 Node 脚本内联进 `index.html`（`node scripts/build.mjs`），方便直接静态托管。
 - **离线降级**：启动时拉取云端数据失败会自动切换离线模式（本机 localStorage 存储，仅作兜底）。
@@ -44,9 +45,10 @@
 │   ├── app.js                 # 应用逻辑（路由、渲染、表单、面板、防刷、反馈…）
 │   ├── styles.css             # 全部样式（深色编辑器风格 + 柠檬绿强调色）
 │   ├── libraries.js           # 公司库（376 家 / 22 行业）与岗位库（145 个 / 15 栏）
-│   └── index.template.html    # 页面模板
+│   ├── index.template.html    # 页面模板
+│   └── vendor/                # 内联进页面的云服务 SDK（MIT）及其 LICENSE
 ├── scripts/
-│   ├── build.mjs              # 把 src/ 内联构建成 index.html
+│   ├── build.mjs              # 把 src/（含 vendor SDK）内联构建成 index.html
 │   ├── make_poster.py         # 生成宣传海报（3:4 / 9:16）
 │   ├── make_video_assets.py   # 生成宣传片画面卡（开场 / 字幕 / 产品 / 功能 / 结尾）
 │   ├── make_music.py          # numpy 合成 25s 配乐（96 BPM）
